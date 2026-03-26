@@ -1,0 +1,362 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2663 >>
+stream
+BT
+/F1 11 Tf
+50 800 Td
+14 TL
+(Rapport de projet de securite) Tj
+T*
+(Detection de spam et ham avec vectorisation TF-IDF et Naive Bayes) Tj
+T*
+() Tj
+T*
+(1. Contexte cyberscurite et objectif) Tj
+T*
+(Dans un contexte de cyberscurite, la detection de spam constitue une) Tj
+T*
+(premiere ligne de defense contre le phishing, les arnaques, les liens) Tj
+T*
+(malveillants, les campagnes de fraude et l ingenierie sociale.) Tj
+T*
+(L objectif du projet est de classer automatiquement chaque message) Tj
+T*
+(dans l une des deux classes suivantes: spam ou ham.) Tj
+T*
+(Le terme ham designe un message legitime, non malveillant et non publicitaire.) Tj
+T*
+() Tj
+T*
+(2. Pourquoi ce projet est un projet de securite) Tj
+T*
+(Un systeme de filtrage spam reduit l exposition des utilisateurs aux) Tj
+T*
+(tentatives de phishing, a la distribution de liens pieges, a la collecte) Tj
+T*
+(d informations sensibles et a la fraude financiere. La classification) Tj
+T*
+(spam/ham est donc directement reliee a la protection des utilisateurs,) Tj
+T*
+(des boites mail, des messageries mobiles et des plateformes d entreprise.) Tj
+T*
+(Les principaux cas d usage sont:) Tj
+T*
+(- filtrage automatique des SMS suspects) Tj
+T*
+(- prefiltrage des emails avant livraison a l utilisateur) Tj
+T*
+(- detection de campagnes de spam dans un SOC ou une passerelle mail) Tj
+T*
+(- reduction de la surface d attaque liee au phishing et a l ingenierie sociale) Tj
+T*
+() Tj
+T*
+(3. Dataset utilise) Tj
+T*
+(Le dataset contient 5144 messages au total.) Tj
+T*
+(Repartition des classes: ham = 4504, spam = 640.) Tj
+T*
+(Division des donnees: train = 3600, validation = 771, test = 773.) Tj
+T*
+(Le dataset est desequilibre, car la classe ham est plus nombreuse que la classe spam.) Tj
+T*
+(Ce point est important, car dans un jeu desequilibre l accuracy seule) Tj
+T*
+(ne suffit pas. Il faut aussi examiner precision, recall et F1-score.) Tj
+T*
+() Tj
+T*
+(4. Choix du stack technique) Tj
+T*
+(Le projet a ete implemente en Python. Le choix de Python est pertinent) Tj
+T*
+(pour le traitement automatique du langage, l experimentation rapide,) Tj
+T*
+(la reproductibilite et l integration future dans des outils de securite.) Tj
+T*
+(Le code fourni dans ce projet repose sur la bibliotheque standard Python) Tj
+T*
+(et sur une implementation legere maison de la vectorisation et du modele,) Tj
+T*
+(ce qui permet une execution simple dans un environnement restreint.) Tj
+T*
+() Tj
+T*
+(5. Pretraitement des donnees) Tj
+T*
+(Les principales operations appliquees sont les suivantes:) Tj
+T*
+(- conversion en minuscules) Tj
+T*
+(- remplacement des URLs par un token commun) Tj
+T*
+(- remplacement des emails par un token commun) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 2276 >>
+stream
+BT
+/F1 11 Tf
+50 800 Td
+14 TL
+(- remplacement des nombres par un token commun) Tj
+T*
+(- tokenisation des messages) Tj
+T*
+(- creation des unigrammes et des bigrammes selon la configuration) Tj
+T*
+(- suppression des doublons dans le dataset) Tj
+T*
+() Tj
+T*
+(6. Que fait la vectorisation TF-IDF) Tj
+T*
+(Un modele de machine learning ne peut pas traiter directement du texte brut.) Tj
+T*
+(La vectorisation TF-IDF transforme chaque message en vecteur numerique.) Tj
+T*
+(TF signifie Term Frequency: frequence d apparition d un mot dans un message.) Tj
+T*
+(IDF signifie Inverse Document Frequency: poids qui diminue l importance) Tj
+T*
+(des mots trop frequents dans tous les messages et augmente l importance) Tj
+T*
+(des mots plus discriminants. Ainsi, des termes comme free, claim ou win) Tj
+T*
+(peuvent mieux contribuer a la separation entre spam et ham.) Tj
+T*
+(Dans ce projet, la phase de tuning a montre qu une representation basee) Tj
+T*
+(sur les frequences brutes use_idf = False et les n-grammes 1 a 2) Tj
+T*
+(fonctionnait encore mieux sur ce dataset precis.) Tj
+T*
+() Tj
+T*
+(7. Pourquoi utiliser Naive Bayes) Tj
+T*
+(Le modele retenu est Multinomial Naive Bayes et non pas Binomial ou Bernoulli Naive Bayes.) Tj
+T*
+(Le choix du modele multinomial est justifie par la nature du probleme:) Tj
+T*
+(nous manipulons des mots et des frequences de termes dans des documents textuels.) Tj
+T*
+(Multinomial Naive Bayes est particulierement adapte a la classification) Tj
+T*
+(de texte, rapide a entrainer, robuste sur les jeux de donnees de taille) Tj
+T*
+(moderee et tres efficace lorsque certaines expressions sont fortement) Tj
+T*
+(associees a une classe. Cela correspond exactement au cas du spam, ou) Tj
+T*
+(des mots comme free, call, txt ou claim sont tres discriminants.) Tj
+T*
+() Tj
+T*
+(8. Configuration baseline) Tj
+T*
+(Une premiere configuration de reference a ete entrainee avec:) Tj
+T*
+(- use_idf = True) Tj
+T*
+(- ngram_range = \(1, 1\)) Tj
+T*
+(- alpha = 1.0) Tj
+T*
+(- min_df = 1) Tj
+T*
+(- max_features = 1000) Tj
+T*
+() Tj
+T*
+(9. Resultats detailles du modele baseline) Tj
+T*
+(Accuracy  : 98.06%) Tj
+T*
+(Precision : 94.51%) Tj
+T*
+(Recall    : 89.58%) Tj
+T*
+(F1-score  : 91.98%) Tj
+T*
+(Matrice de confusion baseline:) Tj
+T*
+(- TP = 86) Tj
+T*
+(- FP = 5) Tj
+T*
+(- TN = 672) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Length 2253 >>
+stream
+BT
+/F1 11 Tf
+50 800 Td
+14 TL
+(- FN = 10) Tj
+T*
+(Interpretation: le modele baseline detecte deja correctement la grande) Tj
+T*
+(majorite des spams tout en generant peu de faux positifs.) Tj
+T*
+() Tj
+T*
+(10. Tunning et optimisation) Tj
+T*
+(Une recherche sur grille a ete appliquee afin de comparer plusieurs) Tj
+T*
+(combinaisons d hyperparametres: usage ou non de l IDF, plage de n-grammes,) Tj
+T*
+(parametre alpha, min_df et nombre maximal de features.) Tj
+T*
+(La meilleure configuration obtenue sur l ensemble de validation est:) Tj
+T*
+(- use_idf = False) Tj
+T*
+(- ngram_range = \(1, 2\)) Tj
+T*
+(- alpha = 1.0) Tj
+T*
+(- min_df = 1) Tj
+T*
+(- max_features = None) Tj
+T*
+() Tj
+T*
+(11. Resultats finaux apres optimisation) Tj
+T*
+(Accuracy  : 98.97%) Tj
+T*
+(Precision : 100.00%) Tj
+T*
+(Recall    : 91.67%) Tj
+T*
+(F1-score  : 95.65%) Tj
+T*
+(Matrice de confusion finale:) Tj
+T*
+(- TP = 88) Tj
+T*
+(- FP = 0) Tj
+T*
+(- TN = 677) Tj
+T*
+(- FN = 8) Tj
+T*
+(Interpretation detaillee:) Tj
+T*
+(L accuracy proche de 99 pour cent montre que le modele classe correctement) Tj
+T*
+(presque tous les messages. La precision de 100 pour cent signifie qu aucun) Tj
+T*
+(message ham n a ete etiquete a tort comme spam sur le jeu de test.) Tj
+T*
+(Le recall superieur a 91 pour cent montre que la grande majorite des spams) Tj
+T*
+(ont ete detectes. Le F1-score confirme un bon equilibre entre precision et recall.) Tj
+T*
+() Tj
+T*
+(12. Analyse des termes les plus discriminants) Tj
+T*
+(Exemples de termes associes au spam: to, call, you, your, free, the, for, now, or, is.) Tj
+T*
+(Exemples de termes associes au ham: you, to, the, and, in, me, my, is, it, of.) Tj
+T*
+(Ces termes confirment que le modele apprend des motifs typiques des) Tj
+T*
+(campagnes promotionnelles agressives, des injonctions a appeler, cliquer) Tj
+T*
+(ou reclamer un gain, qui sont frequentes dans les messages suspects.) Tj
+T*
+() Tj
+T*
+(13. Interet du projet pour la securite) Tj
+T*
+(Ce type de systeme peut etre integre dans une passerelle mail, un filtre SMS,) Tj
+T*
+(une application mobile, un outil d analyse de logs de communication ou un) Tj
+T*
+(moteur de priorisation d alertes dans un environnement cyberscurite.) Tj
+T*
+(Il ne remplace pas a lui seul une solution anti-phishing complete, mais il) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 682 >>
+stream
+BT
+/F1 11 Tf
+50 800 Td
+14 TL
+(apporte une couche de defense utile en amont pour bloquer de nombreux messages) Tj
+T*
+(suspects avant qu ils n atteignent l utilisateur final.) Tj
+T*
+() Tj
+T*
+(14. Conclusion) Tj
+T*
+(Le projet de detection de spam avec Naive Bayes a ete realise avec succes.) Tj
+T*
+(Le pipeline couvre le pretraitement, la vectorisation, l entrainement,) Tj
+T*
+(le test, l evaluation et l optimisation. Le choix de Multinomial Naive Bayes) Tj
+T*
+(est justifie par sa pertinence pour la classification textuelle.) Tj
+T*
+(Les resultats obtenus montrent qu il s agit d une solution efficace) Tj
+T*
+(pour detecter les messages spam et separer proprement spam et ham.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Pages /Count 4 /Kids [7 0 R 8 0 R 9 0 R 10 0 R] >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000002800 00000 n 
+0000005128 00000 n 
+0000007433 00000 n 
+0000008166 00000 n 
+0000008242 00000 n 
+0000008368 00000 n 
+0000008494 00000 n 
+0000008620 00000 n 
+0000008747 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R >>
+startxref
+8797
+%%EOF

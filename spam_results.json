@@ -1,0 +1,141 @@
+{
+  "dataset_path": "C:\\Users\\sarra\\Downloads\\spamhamdata.csv",
+  "dataset_size": 5144,
+  "label_distribution": {
+    "ham": 4504,
+    "spam": 640
+  },
+  "split_sizes": {
+    "train": 3600,
+    "validation": 771,
+    "test": 773
+  },
+  "baseline": {
+    "config": {
+      "use_idf": true,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "alpha": 1.0,
+      "min_df": 1,
+      "max_features": 1000
+    },
+    "metrics": {
+      "accuracy": 0.9805950840879689,
+      "precision": 0.945054945054945,
+      "recall": 0.8958333333333334,
+      "f1": 0.9197860962566845,
+      "confusion_matrix": {
+        "tp": 86,
+        "fp": 5,
+        "tn": 672,
+        "fn": 10
+      }
+    },
+    "top_spam_terms": [
+      "to",
+      "call",
+      "your",
+      "free",
+      "you",
+      "txt",
+      "for",
+      "now",
+      "stop",
+      "or",
+      "mobile",
+      "text",
+      "from",
+      "the",
+      "claim"
+    ],
+    "top_ham_terms": [
+      "you",
+      "to",
+      "the",
+      "in",
+      "me",
+      "is",
+      "my",
+      "and",
+      "ok",
+      "i'm",
+      "it",
+      "are",
+      "so",
+      "your",
+      "for"
+    ]
+  },
+  "tuned": {
+    "best_validation_config": {
+      "use_idf": false,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "alpha": 1.0,
+      "min_df": 1,
+      "max_features": null
+    },
+    "validation_metrics": {
+      "accuracy": 0.9779507133592736,
+      "precision": 0.9647058823529412,
+      "recall": 0.8541666666666666,
+      "f1": 0.9060773480662984,
+      "confusion_matrix": {
+        "tp": 82,
+        "fp": 3,
+        "tn": 672,
+        "fn": 14
+      }
+    },
+    "test_metrics": {
+      "accuracy": 0.9896507115135834,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1": 0.9565217391304348,
+      "confusion_matrix": {
+        "tp": 88,
+        "fp": 0,
+        "tn": 677,
+        "fn": 8
+      }
+    },
+    "top_spam_terms": [
+      "to",
+      "call",
+      "you",
+      "your",
+      "free",
+      "the",
+      "for",
+      "now",
+      "or",
+      "is",
+      "txt",
+      "from",
+      "ur",
+      "on",
+      "stop"
+    ],
+    "top_ham_terms": [
+      "you",
+      "to",
+      "the",
+      "and",
+      "in",
+      "me",
+      "my",
+      "is",
+      "it",
+      "of",
+      "that",
+      "for",
+      "so",
+      "but",
+      "have"
+    ]
+  }
+}
